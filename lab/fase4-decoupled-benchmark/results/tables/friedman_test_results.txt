@@ -1,0 +1,16 @@
+Friedman Test across canonical datasets:
+Chi-square statistic: 17.847273
+p-value: 3.698736e-02
+
+Mean Ranks:
+model_name
+DACD       3.0
+ARF        3.7
+ANN+ASP    4.5
+BELS       5.5
+HAT        5.6
+ANN        6.0
+SVM+ASP    6.5
+DT         6.6
+SVM        6.7
+DT+ASP     6.9

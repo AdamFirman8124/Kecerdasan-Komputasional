@@ -2,3 +2,20 @@ __pycache__/
 .ipynb_checkpoints/
 *.tmp
 Dataset paper saya/
+
+# Large dataset folders (raw datasets)
+dataset/
+datasets_synthetic/
+lab/Dataset/
+lab/fase3-stream-robustness/data/
+
+# Archive files
+*.zip
+*.rar
+*.tar.gz
+*.7z
+
+# Raw big data files
+*.arff
+*.data
+*.mat
