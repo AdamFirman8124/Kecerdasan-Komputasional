@@ -26,20 +26,20 @@ Seluruh konfigurasi diuji menggunakan protokol *prequential interleaved test-the
 
 | Model | Kategori | Akurasi ± SD (%) | Kappa ± SD | RT ± SD (chunk) | FTDE (%) | Latensi (ms) | Peak RAM (MB) | $R_{ALG}$ |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| DACD | SOTA | 82,95 ± 10,74 | 0,690 ± 0,17 | 0,30 ± 0,24 | 11,6 | 1.216,0 | 389,8 | 13,290 |
-| ARF | SOTA | 82,15 ± 12,25 | 0,703 ± 0,17 | 0,39 ± 0,45 | 10,9 | 370,1 | 1.130,1 | 13,190 |
-| HAT | SOTA | 81,99 ± 11,72 | 0,704 ± 0,15 | 0,47 ± 0,42 | 12,3 | 96,9 | 1.186,8 | 13,219 |
-| **ANN+ASP** | **Proposed Hybrid** | **80,90 ± 13,08** | **0,669 ± 0,16** | **0,50 ± 0,39** | **11,5** | **11,7** | **1.151,1** | **12,959** |
-| BELS | SOTA | 80,32 ± 14,53 | 0,651 ± 0,21 | 0,39 ± 0,36 | 12,3 | 1.015,1 | 183,8 | 12,835 |
-| ANN | Baseline | 79,91 ± 13,94 | 0,654 ± 0,17 | 0,64 ± 0,53 | 11,8 | 8,2 | 1.082,6 | 12,777 |
-| **SVM+ASP** | **Proposed Hybrid** | **78,25 ± 13,13** | **0,622 ± 0,16** | **0,63 ± 0,82** | **14,5** | **11,3** | **1.076,6** | **12,414** |
-| DT | Baseline | 77,08 ± 17,65 | 0,637 ± 0,18 | 1,12 ± 1,36 | 11,9 | 53,9 | 1.287,2 | 12,248 |
-| **DT+ASP** | **Proposed Hybrid** | **76,79 ± 17,51** | **0,640 ± 0,18** | **1,23 ± 1,43** | **12,9** | **231,2** | **1.383,6** | **12,232** |
-| SVM | Baseline | 72,20 ± 18,28 | 0,550 ± 0,25 | 1,86 ± 4,18 | 15,3 | 7,9 | 1.136,4 | 10,908 |
+| DACD | SOTA | 82,95 ± 10,74 | 0,690 ± 0,17 | 0,30 ± 0,24 | 11,6 | 1.216,0 | 389,8 | 13,343 |
+| ARF | SOTA | 82,35 ± 12,01 | 0,706 ± 0,16 | 0,33 ± 0,35 | 10,4 | 3.250,8 | 220,8 | 13,287 |
+| **ANN+ASP** | **Proposed Hybrid** | **80,90 ± 13,08** | **0,669 ± 0,16** | **0,51 ± 0,40** | **11,5** | **43,7** | **165,9** | **13,011** |
+| BELS | SOTA | 80,32 ± 14,53 | 0,651 ± 0,21 | 0,39 ± 0,36 | 12,3 | 1.015,1 | 183,8 | 12,886 |
+| ANN | Baseline | 79,93 ± 13,93 | 0,654 ± 0,17 | 0,64 ± 0,53 | 12,0 | 14,7 | 164,8 | 12,829 |
+| HAT | SOTA | 79,19 ± 11,36 | 0,679 ± 0,14 | 1,36 ± 2,74 | 12,2 | 1.246,3 | 169,7 | 12,515 |
+| **SVM+ASP** | **Proposed Hybrid** | **77,78 ± 13,46** | **0,615 ± 0,17** | **0,74 ± 1,01** | **14,7** | **42,7** | **164,9** | **12,393** |
+| DT | Baseline | 77,11 ± 17,62 | 0,636 ± 0,18 | 1,12 ± 1,34 | 12,1 | 698,0 | 189,4 | 12,290 |
+| **DT+ASP** | **Proposed Hybrid** | **76,12 ± 17,94** | **0,631 ± 0,18** | **1,37 ± 1,56** | **13,7** | **1.800,9** | **197,5** | **12,138** |
+| SVM | Baseline | 72,38 ± 18,17 | 0,552 ± 0,25 | 2,04 ± 4,25 | 15,4 | 16,0 | 164,7 | 10,997 |
 
-- **`SVM+ASP`** meningkatkan akurasi rata-rata sebesar **+6,05 poin** (72,20% → 78,25%), menyusutkan SD dari ±18,28% ke ±13,13%, dan mempercepat *recovery time* sebesar **66%** (1,86 → 0,63 chunk).
-- **`ANN+ASP`** meningkat konsisten di **9 dari 10 dataset** (80,90% ± 13,08%), melampaui seluruh baseline dan kode resmi SOTA `BELS` (80,32%), serta berjalan **31,6× lebih cepat** dibanding `ARF` (370,1 ms), **8,3× lebih cepat** dibanding `HAT` (96,9 ms), dan **~104× lebih cepat** dibanding `DACD` CPU paralel (1.216,0 ms/chunk; Peak RAM RSS 389,8 MB pada *runtime* PyTorch CPU-only vs 1.151,1 MB saat *runtime* PyTorch CUDA termuat).
-- **`DT+ASP`** turun tipis (-0,29 poin, khususnya -3,36 poin di *Covertype*) karena interpolasi SMOTE kontinu pada 44 atribut biner *one-hot* dan ketiadaan *pruning* cabang otomatis pada *Hoeffding Tree* murni.
+- **`SVM+ASP`** meningkatkan akurasi rata-rata sebesar **+5,40 poin** (72,38% → 77,78%), menyusutkan SD dari ±18,17% ke ±13,46%, dan mempercepat *recovery time* sebesar **64%** (2,04 → 0,74 chunk) pada Peak RAM hanya 164,9 MB (42,7 ms/chunk).
+- **`ANN+ASP`** meningkat konsisten di **9 dari 10 dataset** (80,90% ± 13,08%; peringkat **#3 keseluruhan**), melampaui seluruh baseline murni serta mengungguli dua SOTA resmi (`BELS` 80,32% dan `HAT` 79,19%), sekaligus berjalan **27,8× lebih cepat** & **57,5% lebih hemat RAM** dibanding `DACD` (1.216,0 ms; 389,8 MB) dan **74,4× lebih cepat** & **24,9% lebih hemat RAM** dibanding `ARF` (3.250,8 ms; 220,8 MB).
+- **`DT+ASP`** turun **-0,99 poin** (khususnya -4,49 poin di *Covertype* dan -4,01 poin di *LED_gradual*) karena interpolasi SMOTE kontinu pada 44 atribut biner *one-hot* dan ketiadaan *pruning* cabang otomatis pada *Hoeffding Tree* murni.
 
 ---
 
