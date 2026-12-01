@@ -77,9 +77,9 @@ Keempat dataset *real-world* diproses sesuai urutan baris asli (*deterministik*,
 3. **KDD Cup 1999 (10%)** — *Network Intrusion Detection* (494.020 sampel, 41 fitur, 23 kelas serangan).
    - Sumber: [UCI Machine Learning Repository — KDD Cup 1999](https://archive.ics.uci.edu/dataset/130/kdd+cup+1999+data)
    - Berkas yang diharapkan: `kddcup99/kdd_df.csv` (kolom kategorikal `protocol_type`, `service`, `flag` dikodekan secara numerik oleh `data_loader.py`).
-4. **Forest Covertype** — *US Forest Service Cartographic Variables* (581.012 sampel, 54 fitur termasuk 44 atribut biner *one-hot*, 7 kelas tutupan hutan).
+4. **Forest Covertype** — *US Forest Service Cartographic Variables* (581.012 sampel, 54 fitur: 10 numerik `Elevation`..`Horizontal_Distance_To_Fire_Points`, 4 biner `Wilderness_Area_1..4`, 40 biner `Soil_Type_1..40`; target `Cover_Type` 7 kelas tutupan hutan).
    - Sumber: [UCI Machine Learning Repository — Covertype](https://archive.ics.uci.edu/dataset/31/covertype)
-   - Berkas yang diharapkan: `covertype/covtype.data` atau `covtype.csv`.
+   - Berkas yang diharapkan: `covertype/covtype.csv` (sudah dilengkapi 55 header nama kolom resmi UCI; `data_loader.py` juga mendukung `covtype.data` tanpa header sebagai cadangan).
 
 ---
 
@@ -100,7 +100,7 @@ src/dataset/
     ├── electricity/electricity.csv
     ├── weather/weatherHistory.csv
     ├── kddcup99/kdd_df.csv
-    └── covertype/covtype.data
+    └── covertype/covtype.csv
 ```
 
 > **Catatan GitHub (`.gitignore`):** Pada repositori GitHub kelompok (`new/.gitignore`), pola `dataset/`, `datasets_synthetic/`, dan `*.data` diabaikan agar berkas data mentah (~536 MB) tidak membebani repositori Git. Untuk distribusi arsip lokal (*zip* / *drive*), folder `src/dataset/` sudah siap pakai secara *offline*; untuk pengguna yang meng-*clone* dari GitHub, ikuti langkah pembangkitan MOA dan unduhan pada Bagian 2–3 di atas lalu simpan ke `src/dataset/`.

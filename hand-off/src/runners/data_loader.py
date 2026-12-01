@@ -173,8 +173,10 @@ def load_realworld_stream(name: str, max_samples: Optional[int] = None) -> Tuple
 
     elif name_lower in ("covertype", "covtype"):
         candidates = [
+            REALWORLD_SRC_DIR / "covertype" / "covtype.csv",
             REALWORLD_SRC_DIR / "covertype" / "covtype.data",
             DATASET_DIR / "Datasets" / "covtype.csv",
+            REALWORLD_LAB_DIR / "covertype" / "covtype.csv",
             REALWORLD_LAB_DIR / "covertype" / "covtype.data",
             DATASET_DIR / "covertype" / "covtype.data",
         ]
@@ -182,14 +184,19 @@ def load_realworld_stream(name: str, max_samples: Optional[int] = None) -> Tuple
         if not cov_path:
             raise FileNotFoundError("Covertype dataset not found.")
 
-        df = pd.read_csv(cov_path)
-        if "target" in df.columns:
-            y_raw = df["target"].astype(str).to_numpy()
-            X_raw = df.drop(columns=["target"]).to_numpy(dtype=np.float32)
+        if cov_path.suffix.lower() == ".data":
+            df = pd.read_csv(cov_path, header=None)
+        else:
+            df = pd.read_csv(cov_path)
+
+        target_col = next((c for c in ("Cover_Type", "target") if c in df.columns), None)
+        if target_col is not None:
+            y_raw = df[target_col].astype(str).to_numpy()
+            X_raw = df.drop(columns=[target_col]).to_numpy(dtype=np.float32)
         else:
             y_raw = df.iloc[:, -1].astype(str).to_numpy()
             X_raw = df.iloc[:, :-1].to_numpy(dtype=np.float32)
-        desc = f"Forest Covertype (581,012 samples, 54 features, 7 classes)"
+        desc = f"Forest Covertype ({len(y_raw):,} samples, {X_raw.shape[1]} features, 7 classes)"
     else:
         raise ValueError(f"Unknown real-world dataset: {name}. Supported: {REAL_WORLD_DATASETS}")
 
